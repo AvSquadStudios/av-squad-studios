@@ -104,9 +104,9 @@ create policy "Admins can moderate reviews"
   with check (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('review-videos', 'review-videos', true, 104857600, array['video/mp4','video/quicktime','video/webm'])
+values ('review-videos', 'review-videos', false, 104857600, array['video/mp4','video/quicktime','video/webm'])
 on conflict (id) do update set
-  public = true,
+  public = false,
   file_size_limit = 104857600,
   allowed_mime_types = array['video/mp4','video/quicktime','video/webm'];
 
@@ -131,3 +131,28 @@ create policy "Admins can manage review videos"
 -- Admin role assignments should be made by the project owner in the Supabase SQL Editor.
 revoke update on public.profiles from authenticated;
 grant update (full_name) on public.profiles to authenticated;
+
+
+drop policy if exists "Authors and admins can read permitted review videos" on storage.objects;
+create policy "Authors and admins can read permitted review videos"
+  on storage.objects for select to anon, authenticated
+  using (
+    bucket_id = 'review-videos'
+    and exists (
+      select 1 from public.reviews r
+      where r.video_path = name
+        and (
+          r.status = 'approved'
+          or r.author_id = auth.uid()
+          or exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin')
+        )
+    )
+  );
+
+drop policy if exists "Authors can delete their own review videos" on storage.objects;
+create policy "Authors can delete their own review videos"
+  on storage.objects for delete to authenticated
+  using (
+    bucket_id = 'review-videos'
+    and (storage.foldername(name))[1] = auth.uid()::text
+  );
