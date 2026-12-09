@@ -2492,3 +2492,10 @@ select:focus-visible {
   .faq-heading h2 { font-size:64px; }
   .faq-item summary { font-size:19px; padding:21px 38px 21px 0; }
 }
+
+
+/* Refined contact and FAQ action buttons */
+.email-link strong { display:block; color:#fff; font-size:13px; font-weight:600; letter-spacing:.2px; transition:var(--transition); }
+.email-link:hover strong { color:var(--blue-light); }
+.faq-email-button { display:inline-flex; align-items:center; gap:10px; margin:0 0 24px; padding:11px 16px; border:1px solid var(--border-blue); color:#fff; background:rgba(22,140,255,.08); font-size:10px; font-weight:700; letter-spacing:.7px; transition:var(--transition); }
+.faq-email-button:hover { background:rgba(22,140,255,.18); border-color:var(--blue); color:var(--blue-light); }
