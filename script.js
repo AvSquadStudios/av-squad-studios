@@ -7,7 +7,88 @@
 document.addEventListener("DOMContentLoaded", () => {
 
   /* =====================================
-     1. INTRO ANIMATION
+     1. WELCOME MESSAGE & VOICE
+  ===================================== */
+
+  const welcomeModal = document.getElementById("welcomeModal");
+  const welcomeClose = document.getElementById("welcomeClose");
+  const welcomeExplore = document.getElementById("welcomeExplore");
+  const welcomePortal = document.getElementById("welcomePortal");
+  const welcomeVoice = document.getElementById("welcomeVoice");
+  const accountAccessButton = document.getElementById("accountAccess");
+
+  let welcomeHasShown = false;
+
+  function speakWelcome() {
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+      if (welcomeVoice) welcomeVoice.hidden = true;
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const welcomeLine = new SpeechSynthesisUtterance("WELCOME TO AVSQUAD STUDIOS");
+    welcomeLine.lang = "en-US";
+    welcomeLine.rate = 0.88;
+    welcomeLine.pitch = 0.92;
+    welcomeLine.volume = 1;
+
+    window.speechSynthesis.speak(welcomeLine);
+  }
+
+  function showWelcome() {
+    if (!welcomeModal || welcomeHasShown) return;
+
+    try {
+      if (sessionStorage.getItem("avsquadWelcomeSeen") === "yes") return;
+      sessionStorage.setItem("avsquadWelcomeSeen", "yes");
+    } catch (error) {
+      // Continue without session storage if the browser blocks it.
+    }
+
+    welcomeHasShown = true;
+    welcomeModal.classList.add("active");
+    welcomeModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("welcome-open");
+
+    // Attempt the spoken greeting when the welcome panel appears.
+    window.setTimeout(speakWelcome, 350);
+  }
+
+  function closeWelcome() {
+    if (!welcomeModal) return;
+
+    welcomeModal.classList.remove("active");
+    welcomeModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("welcome-open");
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  if (welcomeClose) welcomeClose.addEventListener("click", closeWelcome);
+  if (welcomeExplore) welcomeExplore.addEventListener("click", closeWelcome);
+  if (welcomeVoice) welcomeVoice.addEventListener("click", speakWelcome);
+
+  if (welcomeModal) {
+    welcomeModal.addEventListener("click", event => {
+      if (event.target === welcomeModal) closeWelcome();
+    });
+  }
+
+  if (welcomePortal) {
+    welcomePortal.addEventListener("click", () => {
+      closeWelcome();
+      window.setTimeout(() => {
+        if (accountAccessButton) accountAccessButton.click();
+      }, 250);
+    });
+  }
+
+
+  /* =====================================
+     2. INTRO ANIMATION
   ===================================== */
 
   const introScreen = document.getElementById("introScreen");
@@ -21,6 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     setTimeout(() => {
       introScreen.style.display = "none";
+      setTimeout(showWelcome, 450);
     }, 1100);
   }
 
@@ -35,11 +117,13 @@ document.addEventListener("DOMContentLoaded", () => {
         closeIntro();
       });
     }
+  } else {
+    setTimeout(showWelcome, 3500);
   }
 
 
   /* =====================================
-     2. HEADER SCROLL EFFECT
+     3. HEADER SCROLL EFFECT
   ===================================== */
 
   const siteHeader = document.getElementById("siteHeader");
@@ -237,6 +321,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.key === "Escape") {
       closeVideo();
       closeMenu();
+      closeWelcome();
     }
 
   });
