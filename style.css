@@ -2468,3 +2468,27 @@ select:focus-visible {
 .author-dashboard h3 { margin-top:8px; font:500 34px var(--heading-font); }.author-dashboard p { color:var(--muted); font-size:11px; }.dashboard-note { display:flex; gap:13px; margin:24px 0; padding:17px; border:1px solid var(--border); background:rgba(255,255,255,.025); color:var(--text); font-size:11px; }.dashboard-note i { color:var(--blue-light); }
 .account-footnote { margin:28px 0 0; font-size:9px; }.account-panel [hidden] { display:none !important; }
 @media(max-width:760px) { .account-panel { padding:32px 23px; }.account-panel h2 { font-size:36px; }.account-access { text-align:center; margin-top:12px; } }
+
+
+/* =========================================
+   FREQUENTLY ASKED QUESTIONS
+========================================= */
+.faq-section { position:relative; overflow:hidden; }
+.faq-layout { display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(45px,8vw,120px); align-items:start; }
+.faq-heading { position:sticky; top:120px; }
+.faq-heading h2 { margin:18px 0 22px; font:500 clamp(58px,7vw,88px)/.98 var(--heading-font); letter-spacing:-2px; }
+.faq-heading p { max-width:360px; color:var(--muted); font-size:12px; line-height:1.9; }
+.faq-list { border-top:1px solid var(--border); }
+.faq-item { border-bottom:1px solid var(--border); }
+.faq-item summary { position:relative; list-style:none; cursor:pointer; padding:24px 42px 24px 0; color:var(--white); font:500 20px/1.35 var(--heading-font); transition:color .25s ease; }
+.faq-item summary::-webkit-details-marker { display:none; }
+.faq-item summary::after { content:"+"; position:absolute; right:5px; top:20px; color:var(--blue-light); font:300 25px var(--body-font); transition:transform .25s ease; }
+.faq-item[open] summary { color:var(--blue-light); }
+.faq-item[open] summary::after { content:"−"; }
+.faq-item p { max-width:650px; padding:0 35px 23px 0; color:var(--muted); font-size:11px; line-height:1.9; }
+@media(max-width:760px) {
+  .faq-layout { grid-template-columns:1fr; gap:32px; }
+  .faq-heading { position:static; }
+  .faq-heading h2 { font-size:64px; }
+  .faq-item summary { font-size:19px; padding:21px 38px 21px 0; }
+}
