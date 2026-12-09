@@ -2499,3 +2499,174 @@ select:focus-visible {
 .email-link:hover strong { color:var(--blue-light); }
 .faq-email-button { display:inline-flex; align-items:center; gap:10px; margin:0 0 24px; padding:11px 16px; border:1px solid var(--border-blue); color:#fff; background:rgba(22,140,255,.08); font-size:10px; font-weight:700; letter-spacing:.7px; transition:var(--transition); }
 .faq-email-button:hover { background:rgba(22,140,255,.18); border-color:var(--blue); color:var(--blue-light); }
+
+
+/* =========================================
+   WELCOME POP-UP
+========================================= */
+body.welcome-open { overflow: hidden; }
+.welcome-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 7000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(2, 5, 12, .86);
+  backdrop-filter: blur(13px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .45s ease, visibility .45s ease;
+}
+.welcome-modal.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.welcome-panel {
+  position: relative;
+  width: min(590px, 100%);
+  padding: clamp(32px, 6vw, 58px);
+  overflow: hidden;
+  text-align: center;
+  color: #f5f8ff;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(217,154,82,.16), transparent 42%),
+    linear-gradient(145deg, #111b2a, #060b14 72%);
+  border: 1px solid rgba(217,154,82,.48);
+  box-shadow: 0 30px 110px rgba(0,0,0,.65), 0 0 55px rgba(217,154,82,.08);
+  transform: translateY(22px) scale(.98);
+  transition: transform .55s cubic-bezier(.2,.75,.2,1);
+}
+.welcome-modal.active .welcome-panel { transform: translateY(0) scale(1); }
+.welcome-panel::before,
+.welcome-panel::after {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border: 1px solid rgba(217,154,82,.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.welcome-panel::before { top: -112px; left: -95px; }
+.welcome-panel::after { right: -110px; bottom: -125px; }
+.welcome-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 50%;
+  color: #e8edf5;
+  background: rgba(255,255,255,.04);
+}
+.welcome-brand {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+.welcome-brand span { color: #d99a52; }
+.welcome-rule {
+  display: flex;
+  justify-content: center;
+  margin: 22px 0 25px;
+}
+.welcome-rule span {
+  width: 62px;
+  height: 1px;
+  background: #d99a52;
+  box-shadow: 0 0 14px rgba(217,154,82,.65);
+}
+.welcome-eyebrow {
+  color: #d99a52;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2.6px;
+}
+.welcome-panel h2 {
+  max-width: 470px;
+  margin: 13px auto 15px;
+  font: 500 clamp(37px, 7vw, 55px)/1.02 var(--heading-font);
+}
+.welcome-panel h2 span { color: #e1ad70; }
+.welcome-message {
+  max-width: 430px;
+  margin: 0 auto;
+  color: #b8c3d2;
+  font-size: 11px;
+  line-height: 1.9;
+}
+.welcome-question {
+  margin: 27px 0 12px;
+  color: #f5f8ff;
+  font: 500 23px var(--heading-font);
+}
+.welcome-portal {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 13px 18px;
+  border: 1px solid #d99a52;
+  color: #11151c;
+  background: linear-gradient(110deg, #e2b477, #c98a43);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: transform .25s ease, filter .25s ease;
+}
+.welcome-portal:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.welcome-explore {
+  margin-top: 16px;
+  padding: 8px 12px;
+  border: 0;
+  color: #e3b47e;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 700;
+}
+.welcome-explore:hover { color: #fff; }
+.welcome-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 30px;
+  color: #8996a8;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.welcome-voice {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(217,154,82,.45);
+  border-radius: 50%;
+  color: #e1ad70;
+  background: rgba(217,154,82,.08);
+}
+.welcome-voice[hidden] { display: none; }
+.welcome-voice-hint {
+  margin-top: 7px;
+  color: #667487;
+  font-size: 8px;
+}
+@media(max-width:520px) {
+  .welcome-modal { padding: 14px; }
+  .welcome-panel { padding: 43px 23px 28px; }
+  .welcome-panel h2 { font-size: 39px; }
+  .welcome-message { font-size: 10px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .welcome-modal, .welcome-panel { transition: none; }
+}
