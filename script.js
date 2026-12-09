@@ -50,7 +50,14 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       if (!welcomeAudioContext) welcomeAudioContext = new AudioContextClass();
       if (welcomeAudioContext.state === "suspended") {
-        welcomeAudioContext.resume().catch(() => {});
+        welcomeMusicNeedsGesture = true;
+        welcomeAudioContext.resume().then(() => {
+          if (welcomeAudioContext.state === "running" && welcomeModal && welcomeModal.classList.contains("active")) {
+            welcomeMusicNeedsGesture = false;
+            startWelcomeMusic();
+          }
+        }).catch(() => { welcomeMusicNeedsGesture = true; });
+        return;
       }
       const ctx = welcomeAudioContext;
       const now = ctx.currentTime;
