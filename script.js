@@ -18,6 +18,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const accountAccessButton = document.getElementById("accountAccess");
 
   let welcomeHasShown = false;
+  let welcomeAudioContext = null;
+  let welcomeMusicNodes = [];
+  let welcomeMusicStarted = false;
+  let welcomeMusicNeedsGesture = false;
 
   function speakWelcome() {
     if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
@@ -27,14 +31,103 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.speechSynthesis.cancel();
 
-    const welcomeLine = new SpeechSynthesisUtterance("WELCOME TO AVSQUAD STUDIOS");
+    const welcomeLine = new SpeechSynthesisUtterance("WELCOME");
     welcomeLine.lang = "en-US";
-    welcomeLine.rate = 0.88;
-    welcomeLine.pitch = 0.92;
+    welcomeLine.rate = 0.84;
+    welcomeLine.pitch = 0.9;
     welcomeLine.volume = 1;
 
     window.speechSynthesis.speak(welcomeLine);
   }
+
+  // Original, softly layered cinematic welcome music — no external audio file.
+  function startWelcomeMusic() {
+    if (welcomeMusicStarted) return;
+
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+
+    try {
+      if (!welcomeAudioContext) welcomeAudioContext = new AudioContextClass();
+      if (welcomeAudioContext.state === "suspended") {
+        welcomeAudioContext.resume().catch(() => {});
+      }
+      const ctx = welcomeAudioContext;
+      const now = ctx.currentTime;
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.0001, now);
+      master.gain.exponentialRampToValueAtTime(0.055, now + 2.2);
+      master.connect(ctx.destination);
+      welcomeMusicNodes.push(master);
+
+      // A warm, slow C-major / A-minor inspired pad.
+      const notes = [130.81, 164.81, 196.00, 261.63, 329.63];
+      notes.forEach((frequency, index) => {
+        const oscillator = ctx.createOscillator();
+        const voiceGain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        oscillator.type = index % 2 ? "sine" : "triangle";
+        oscillator.frequency.value = frequency;
+        oscillator.detune.value = index % 2 ? -4 : 3;
+        filter.type = "lowpass";
+        filter.frequency.value = 850;
+        voiceGain.gain.value = index === 0 ? 0.22 : 0.105;
+        oscillator.connect(filter);
+        filter.connect(voiceGain);
+        voiceGain.connect(master);
+        oscillator.start(now);
+        welcomeMusicNodes.push(oscillator, voiceGain, filter);
+      });
+
+      // Gentle high shimmer for a polished studio-ident feel.
+      const shimmer = ctx.createOscillator();
+      const shimmerGain = ctx.createGain();
+      shimmer.type = "sine";
+      shimmer.frequency.value = 523.25;
+      shimmerGain.gain.value = 0.018;
+      shimmer.connect(shimmerGain);
+      shimmerGain.connect(master);
+      shimmer.start(now);
+      welcomeMusicNodes.push(shimmer, shimmerGain);
+
+      welcomeMusicStarted = true;
+      welcomeMusicNeedsGesture = false;
+    } catch (error) {
+      welcomeMusicNeedsGesture = true;
+    }
+  }
+
+  function stopWelcomeMusic() {
+    if (!welcomeAudioContext || !welcomeMusicStarted) return;
+    const ctx = welcomeAudioContext;
+    const now = ctx.currentTime;
+    const master = welcomeMusicNodes.find(node => node && node.gain && node.gain.value !== undefined);
+    if (master && master.gain) {
+      try {
+        master.gain.cancelScheduledValues(now);
+        master.gain.setTargetAtTime(0.0001, now, 0.35);
+      } catch (error) {}
+    }
+    window.setTimeout(() => {
+      welcomeMusicNodes.forEach(node => {
+        try {
+          if (node.stop) node.stop();
+          if (node.disconnect) node.disconnect();
+        } catch (error) {}
+      });
+      welcomeMusicNodes = [];
+      welcomeMusicStarted = false;
+    }, 1400);
+  }
+
+  function enableWelcomeMusicAfterGesture() {
+    if (welcomeModal && welcomeModal.classList.contains("active") && welcomeMusicNeedsGesture) {
+      startWelcomeMusic();
+    }
+  }
+
+  document.addEventListener("pointerdown", enableWelcomeMusicAfterGesture, { passive: true });
+  document.addEventListener("keydown", enableWelcomeMusicAfterGesture);
 
   function showWelcome() {
     if (!welcomeModal || welcomeHasShown) return;
@@ -51,8 +144,10 @@ document.addEventListener("DOMContentLoaded", () => {
     welcomeModal.setAttribute("aria-hidden", "false");
     document.body.classList.add("welcome-open");
 
-    // Attempt the spoken greeting when the welcome panel appears.
+    // Play a short spoken greeting and a subtle original cinematic music bed.
     window.setTimeout(speakWelcome, 350);
+    startWelcomeMusic();
+    welcomeMusicNeedsGesture = !welcomeMusicStarted;
   }
 
   function closeWelcome() {
@@ -65,6 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
+    stopWelcomeMusic();
   }
 
   if (welcomeClose) welcomeClose.addEventListener("click", closeWelcome);
