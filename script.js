@@ -455,7 +455,7 @@ Sent through the AV Squad Studios website.
       `.trim();
 
       const mailtoURL =
-        "mailto:hello.avsquad@gmail.com" +
+        "mailto:hello.avsquad@gmail.com,heazyking15@gmail.com" +
         "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(emailBody);
 

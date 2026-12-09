@@ -80,7 +80,9 @@
         <a href="#testimonials" class="nav-link">Testimonials</a>
         <a href="#services" class="nav-link">Services</a>
         <a href="#about" class="nav-link">About</a>
+        <a href="#faq" class="nav-link">FAQs</a>
         <a href="#contact" class="nav-link nav-contact">Contact Us</a>
+        <button class="nav-link account-access" id="accountAccess" type="button">Author Portal <i class="fa-regular fa-user"></i></button>
       </div>
 
     </nav>
@@ -666,6 +668,51 @@
 
     <!-- CONTACT -->
 
+    <!-- FREQUENTLY ASKED QUESTIONS -->
+    <section class="faq-section section-padding" id="faq">
+      <div class="section-label reveal">
+        <span>07</span>
+        <span>GOOD TO KNOW</span>
+      </div>
+      <div class="faq-layout">
+        <div class="faq-heading reveal">
+          <span class="contact-small-heading">FREQUENTLY ASKED QUESTIONS</span>
+          <h2>Before we<br><span class="gradient-text">begin.</span></h2>
+          <p>Here are a few helpful details about working with AV Squad Studios. If you have another question, send us an enquiry.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>What does AV Squad Studios create?</summary>
+            <p>We create visual promotional content for authors and their books, including short-form book trailers, promotional videos, and tailored creative assets.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What information should I provide when making an enquiry?</summary>
+            <p>Share your name, email address, book title, genre, a short description of the story, and the service you are interested in. A link to your book is helpful but optional.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which genres do you work with?</summary>
+            <p>We welcome a wide range of genres, including romance, fantasy, thriller, mystery, science fiction, memoir, biography, literary fiction, and more.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I choose the right service?</summary>
+            <p>Explore the Services section and select the option that best matches your needs. If you are unsure, tell us about your book and goals; we can discuss a suitable direction.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How long will my video take to complete?</summary>
+            <p>Timing depends on the service, creative direction, and scope of the work. We will discuss the expected schedule with you before production begins.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I discuss payment?</summary>
+            <p>Send your book title, requested service, proposed amount, full name, email, and location to avsquad859@gmail.com. We will follow up with the next steps.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I request a custom package?</summary>
+            <p>Yes. If you have a particular concept, campaign, or set of deliverables in mind, describe it in the enquiry form so we can discuss the scope.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section class="contact-section section-padding" id="contact">
 
       <div class="contact-background-glow"></div>
@@ -713,6 +760,15 @@
               <span>
                 <small>ALTERNATE EMAIL</small>
                 avsquad859@gmail.com
+              </span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+
+            <a href="mailto:heazyking15@gmail.com" class="email-link">
+              <span class="contact-icon"><i class="fa-regular fa-envelope"></i></span>
+              <span>
+                <small>FOUNDER'S EMAIL</small>
+                heazyking15@gmail.com
               </span>
               <i class="fa-solid fa-arrow-up-right-from-square"></i>
             </a>
@@ -928,7 +984,33 @@
 
   </footer>
 
+  <div class="account-modal" id="accountModal" aria-hidden="true">
+    <div class="account-panel" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+      <button class="account-close" id="accountClose" type="button" aria-label="Close author portal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="account-brand">AV SQUAD <span>STUDIOS</span></div>
+      <span class="account-kicker">AUTHOR ACCESS</span>
+      <h2 id="accountTitle">Your story. Your space.</h2>
+      <p class="account-intro" id="accountIntro">Sign in to access your private author dashboard, project updates, and deliveries.</p>
+      <div class="account-tabs" id="accountTabs"><button type="button" class="active" data-auth-mode="signin">Sign In</button><button type="button" data-auth-mode="signup">Create Account</button></div>
+      <form id="authForm" class="auth-form">
+        <label id="authNameWrap" hidden>Full name<input id="authName" name="name" autocomplete="name" placeholder="Your full name"></label>
+        <label>Email address<input id="authEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
+        <button class="btn btn-primary auth-submit" id="authSubmit" type="submit">Sign In <i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+      <button class="auth-reset" id="authReset" type="button">Forgot your password?</button>
+      <div class="account-status" id="accountStatus" role="status" aria-live="polite"></div>
+      <div class="author-dashboard" id="authorDashboard" hidden>
+        <div class="dashboard-greeting">SIGNED IN</div><h3 id="dashboardName">Welcome</h3><p id="dashboardEmail"></p>
+        <div class="dashboard-note"><i class="fa-solid fa-lock"></i><span>Your private author space is ready. Project submissions, updates, and file delivery will appear here as those features are added.</span></div>
+        <button class="btn btn-outline" id="authSignOut" type="button">Sign Out</button>
+      </div>
+      <p class="account-footnote">Your account is private. AV Squad will never ask for your password by email.</p>
+    </div>
+  </div>
+
   <script src="script.js"></script>
+  <script type="module" src="auth.js"></script>
 
 </body>
 </html>
