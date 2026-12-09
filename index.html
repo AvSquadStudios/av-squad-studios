@@ -81,6 +81,7 @@
         <a href="#services" class="nav-link">Services</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#contact" class="nav-link nav-contact">Contact Us</a>
+        <button class="nav-link account-access" id="accountAccess" type="button">Author Portal <i class="fa-regular fa-user"></i></button>
       </div>
 
     </nav>
@@ -928,7 +929,33 @@
 
   </footer>
 
+  <div class="account-modal" id="accountModal" aria-hidden="true">
+    <div class="account-panel" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+      <button class="account-close" id="accountClose" type="button" aria-label="Close author portal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="account-brand">AV SQUAD <span>STUDIOS</span></div>
+      <span class="account-kicker">AUTHOR ACCESS</span>
+      <h2 id="accountTitle">Your story. Your space.</h2>
+      <p class="account-intro" id="accountIntro">Sign in to access your private author dashboard, project updates, and deliveries.</p>
+      <div class="account-tabs" id="accountTabs"><button type="button" class="active" data-auth-mode="signin">Sign In</button><button type="button" data-auth-mode="signup">Create Account</button></div>
+      <form id="authForm" class="auth-form">
+        <label id="authNameWrap" hidden>Full name<input id="authName" name="name" autocomplete="name" placeholder="Your full name"></label>
+        <label>Email address<input id="authEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
+        <button class="btn btn-primary auth-submit" id="authSubmit" type="submit">Sign In <i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+      <button class="auth-reset" id="authReset" type="button">Forgot your password?</button>
+      <div class="account-status" id="accountStatus" role="status" aria-live="polite"></div>
+      <div class="author-dashboard" id="authorDashboard" hidden>
+        <div class="dashboard-greeting">SIGNED IN</div><h3 id="dashboardName">Welcome</h3><p id="dashboardEmail"></p>
+        <div class="dashboard-note"><i class="fa-solid fa-lock"></i><span>Your private author space is ready. Project submissions, updates, and file delivery will appear here as those features are added.</span></div>
+        <button class="btn btn-outline" id="authSignOut" type="button">Sign Out</button>
+      </div>
+      <p class="account-footnote">Your account is private. AV Squad will never ask for your password by email.</p>
+    </div>
+  </div>
+
   <script src="script.js"></script>
+  <script type="module" src="auth.js"></script>
 
 </body>
 </html>
