@@ -322,7 +322,7 @@
 
       </div>
 
-      <div class="testimonials-grid">
+      <div class="testimonials-grid" id="testimonialsGrid">
 
         <article class="testimonial-card reveal">
 
@@ -375,6 +375,7 @@
         </article>
 
       </div>
+      <div class="community-testimonials" id="communityTestimonials" aria-live="polite"></div>
 
       <div class="testimonials-footer reveal">
         <p>Every collaboration begins with a story.</p>
@@ -1060,6 +1061,39 @@
       <div class="author-dashboard" id="authorDashboard" hidden>
         <div class="dashboard-greeting">SIGNED IN</div><h3 id="dashboardName">Welcome</h3><p id="dashboardEmail"></p>
         <div class="dashboard-note"><i class="fa-solid fa-lock"></i><span>Your private author space is ready. Project submissions, updates, and file delivery will appear here as those features are added.</span></div>
+
+        <section class="review-workspace" aria-labelledby="reviewWorkspaceTitle">
+          <span class="dashboard-greeting">AUTHOR FEEDBACK</span>
+          <h3 id="reviewWorkspaceTitle">Share Your Experience</h3>
+          <p class="review-help">Tell us about your experience with AV Squad Studios. You can leave a written review, upload a video review, or do both. Your submission will be reviewed before it appears publicly.</p>
+          <form id="authorReviewForm" class="review-form">
+            <label>Your display name<input id="reviewDisplayName" name="displayName" maxlength="80" required placeholder="How should your name appear?"></label>
+            <label>Service you are reviewing
+              <select id="reviewService" name="service" required>
+                <option value="">Choose a service</option>
+                <option>The Teaser</option><option>The Spotlight</option><option>The Signature</option><option>The Hollywood Edition</option><option>Other / Multiple Services</option>
+              </select>
+            </label>
+            <label>Rating
+              <select id="reviewRating" name="rating" required>
+                <option value="">Choose a rating</option>
+                <option value="5">★★★★★ — Excellent</option><option value="4">★★★★☆ — Very good</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Fair</option><option value="1">★☆☆☆☆ — Needs improvement</option>
+              </select>
+            </label>
+            <label>Written review<textarea id="reviewText" name="review" rows="5" maxlength="2000" placeholder="Share what stood out about your experience..."></textarea></label>
+            <label>Video review <span class="review-optional">(optional · MP4, MOV or WebM · up to 100 MB)</span><input id="reviewVideo" name="video" type="file" accept="video/mp4,video/quicktime,video/webm"></label>
+            <button class="btn btn-primary auth-submit" id="reviewSubmit" type="submit">Submit Review <i class="fa-solid fa-arrow-right"></i></button>
+          </form>
+          <div class="account-status" id="reviewStatus" role="status" aria-live="polite"></div>
+          <div id="myReviews" class="my-reviews"></div>
+        </section>
+
+        <section class="admin-review-workspace" id="adminReviewWorkspace" hidden>
+          <span class="dashboard-greeting">STUDIO ADMINISTRATION</span>
+          <h3>Review Moderation</h3>
+          <p>Approve reviews before they are published on the website.</p>
+          <div id="adminReviewList" class="admin-review-list"></div>
+        </section>
         <button class="btn btn-outline" id="authSignOut" type="button">Sign Out</button>
       </div>
       <p class="account-footnote">Your account is private. AV Squad will never ask for your password by email.</p>
