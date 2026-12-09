@@ -125,3 +125,9 @@ create policy "Admins can manage review videos"
     bucket_id = 'review-videos'
     and exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin')
   );
+
+
+-- Prevent authors from changing their own role through the profile update policy.
+-- Admin role assignments should be made by the project owner in the Supabase SQL Editor.
+revoke update on public.profiles from authenticated;
+grant update (full_name) on public.profiles to authenticated;
