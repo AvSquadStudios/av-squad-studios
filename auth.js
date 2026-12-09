@@ -97,7 +97,14 @@ function reviewCard(review, admin = false) {
   card.append(heading);
   card.append(safeText("p", "review-meta", (review.service || "AV Squad service") + " · " + (review.status || "pending").toUpperCase()));
   if (review.review_text) card.append(safeText("p", "portal-review-copy", review.review_text));
-  if (review.video_path) card.append(safeText("p", "review-meta", "A video review is attached."));
+  if (review.video_path) {
+    const video = document.createElement("video");
+    video.className = "portal-review-video";
+    video.controls = true;
+    video.preload = "metadata";
+    video.src = supabase.storage.from("review-videos").getPublicUrl(review.video_path).data.publicUrl;
+    card.append(video);
+  }
   if (admin) {
     const actions = document.createElement("div");
     actions.className = "review-admin-actions";
