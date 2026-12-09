@@ -102,8 +102,9 @@ function reviewCard(review, admin = false) {
     video.className = "portal-review-video";
     video.controls = true;
     video.preload = "metadata";
-    video.src = supabase.storage.from("review-videos").getPublicUrl(review.video_path).data.publicUrl;
     card.append(video);
+    supabase.storage.from("review-videos").createSignedUrl(review.video_path, 3600)
+      .then(({data}) => { if (data?.signedUrl) video.src = data.signedUrl; });
   }
   if (admin) {
     const actions = document.createElement("div");
@@ -229,8 +230,9 @@ async function loadPublicReviews() {
       video.className = "public-review-video";
       video.controls = true;
       video.preload = "none";
-      video.src = supabase.storage.from("review-videos").getPublicUrl(review.video_path).data.publicUrl;
       card.append(video);
+      supabase.storage.from("review-videos").createSignedUrl(review.video_path, 3600)
+        .then(({data}) => { if (data?.signedUrl) video.src = data.signedUrl; });
     }
     const author = document.createElement("div");
     author.className = "testimonial-author";
