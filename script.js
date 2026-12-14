@@ -727,3 +727,58 @@ Sent through the AV Squad Studios website.
   console.log("AV Squad Studios website initialized successfully.");
 
 });
+
+
+/* =========================================
+   CINEMATIC SCROLL CHAPTERS
+   Replays section-specific motion on every entry.
+========================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !("IntersectionObserver" in window)) return;
+
+  const motionBySection = {
+    home: "motion-rise",
+    portfolio: "motion-left",
+    testimonials: "motion-tilt",
+    services: "motion-scale",
+    about: "motion-right",
+    faq: "motion-left",
+    contact: "motion-rise"
+  };
+
+  document.querySelectorAll("main section").forEach(section => {
+    const key = section.id || section.className.split(" ")[0];
+    const motion = motionBySection[key] || "motion-rise";
+    section.querySelectorAll(".reveal").forEach((element, index) => {
+      element.classList.add(motion);
+      element.style.transitionDelay = (Math.min(index % 4, 3) * 85) + "ms";
+    });
+  });
+
+  let lastY = window.scrollY;
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      const currentY = window.scrollY;
+      document.body.classList.toggle("scrolling-down", currentY > lastY);
+      document.body.classList.toggle("scrolling-up", currentY < lastY);
+      lastY = currentY;
+      ticking = false;
+    });
+  }, { passive: true });
+
+  const chapterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+      } else {
+        entry.target.classList.remove("visible");
+      }
+    });
+  }, { threshold: 0.14, rootMargin: "0px 0px -7% 0px" });
+
+  document.querySelectorAll("main .reveal").forEach(element => chapterObserver.observe(element));
+});
