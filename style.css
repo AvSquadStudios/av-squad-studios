@@ -2697,3 +2697,120 @@ body.welcome-open { overflow: hidden; }
 .public-review-stars { margin:0 0 12px; }
 .public-review-video { display:block; width:100%; max-height:300px; margin:15px 0; background:#000; }
 @media(max-width:760px) { .community-testimonials { grid-template-columns:1fr; }.portal-review-heading { align-items:flex-start; flex-direction:column; gap:3px; } }
+
+
+/* =========================================
+   CINEMATIC ATMOSPHERE UPGRADE
+   AV Squad Studios — December 2026
+========================================= */
+:root {
+  --cinema-blue: rgba(25, 91, 170, .19);
+  --cinema-orange: rgba(226, 119, 55, .11);
+}
+html { scroll-behavior: smooth; }
+body { position: relative; isolation: isolate; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 14% 18%, var(--cinema-blue), transparent 34%),
+    radial-gradient(ellipse at 84% 38%, var(--cinema-orange), transparent 30%),
+    radial-gradient(ellipse at 55% 88%, rgba(35, 69, 120, .13), transparent 36%),
+    linear-gradient(135deg, #050914 0%, #080d19 48%, #050812 100%);
+  background-size: 140% 140%;
+  animation: cinematicAtmosphere 24s ease-in-out infinite alternate;
+  will-change: background-position;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.17'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+@keyframes cinematicAtmosphere {
+  0% { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+  100% { transform: translate3d(1.5%, 1%, 0) scale(1.06); }
+}
+.hero-background { isolation: isolate; }
+.hero-background::before,
+.hero-background::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.hero-background::before {
+  inset: -20% -10%;
+  z-index: 0;
+  opacity: .48;
+  background: linear-gradient(112deg, transparent 34%, rgba(95, 157, 226, .055) 46%, rgba(232, 144, 82, .075) 49%, transparent 62%);
+  transform: translateX(-35%);
+  animation: cinematicLightSweep 17s ease-in-out infinite;
+}
+.hero-background::after {
+  width: min(65vw, 760px);
+  height: min(65vw, 760px);
+  right: -18%;
+  top: 2%;
+  border-radius: 50%;
+  border: 1px solid rgba(170, 199, 235, .07);
+  box-shadow: 0 0 90px rgba(30, 105, 190, .08), inset 0 0 100px rgba(220, 131, 73, .035);
+  animation: cinematicOrbit 36s linear infinite;
+}
+.hero-glow-one { background: rgba(23, 111, 205, .22); }
+.hero-glow-two { background: rgba(208, 105, 54, .12); }
+@keyframes cinematicLightSweep {
+  0%, 100% { transform: translateX(-38%) skewX(-8deg); opacity: .18; }
+  50% { transform: translateX(32%) skewX(-8deg); opacity: .72; }
+}
+@keyframes cinematicOrbit { to { transform: rotate(360deg); } }
+
+/* Distinct entrance language for each chapter of the site. */
+.reveal { will-change: opacity, transform; }
+.reveal.motion-left { transform: translate3d(-54px, 18px, 0); }
+.reveal.motion-right { transform: translate3d(54px, 18px, 0); }
+.reveal.motion-scale { transform: scale(.94) translateY(28px); }
+.reveal.motion-rise { transform: translate3d(0, 58px, 0); }
+.reveal.motion-tilt { transform: perspective(900px) rotateX(7deg) translateY(32px); transform-origin: center bottom; }
+.reveal.visible { opacity: 1; transform: none; }
+.portfolio-card, .testimonial-card, .pricing-card {
+  transition: transform .65s cubic-bezier(.2,.7,.2,1), border-color .45s ease, box-shadow .45s ease;
+}
+.portfolio-card:hover, .testimonial-card:hover, .pricing-card:hover {
+  transform: translateY(-8px);
+}
+.section-padding { position: relative; }
+.portfolio-section::before, .services-section::before, .about-section::before {
+  content: "";
+  position: absolute;
+  width: 42vw;
+  height: 42vw;
+  max-width: 620px;
+  max-height: 620px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: .13;
+  pointer-events: none;
+}
+.portfolio-section::before { top: 10%; right: -24%; background: #1c6cbd; }
+.services-section::before { top: 28%; left: -24%; background: #b66a3d; }
+.about-section::before { bottom: 0; right: -20%; background: #244d87; }
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, .hero-background::before, .hero-background::after { animation: none !important; }
+  .reveal, .reveal.motion-left, .reveal.motion-right, .reveal.motion-scale, .reveal.motion-rise, .reveal.motion-tilt {
+    opacity: 1 !important; transform: none !important; transition: none !important;
+  }
+}
+@media (max-width: 760px) {
+  body::after { opacity: .07; }
+  .hero-background::after { width: 95vw; height: 95vw; right: -38%; }
+  .reveal.motion-left { transform: translate3d(-24px, 14px, 0); }
+  .reveal.motion-right { transform: translate3d(24px, 14px, 0); }
+  .portfolio-card:hover, .testimonial-card:hover, .pricing-card:hover { transform: none; }
+}
