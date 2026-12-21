@@ -2982,3 +2982,51 @@ body > * { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   .ambient-bubble { animation: none; opacity: .22; }
 }
+
+
+/* SITE-WIDE BUBBLE LAYER — stays visible across every section while scrolling */
+.bubble-field-global {
+  position: fixed !important;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.bubble-field-global .ambient-bubble {
+  position: absolute;
+  bottom: -90px;
+}
+.bubble-field-global .ambient-bubble:nth-child(1) { --x: 2%; --size: 13px; --duration: 17s; --delay: -11s; }
+.bubble-field-global .ambient-bubble:nth-child(2) { --x: 8%; --size: 28px; --duration: 23s; --delay: -4s; }
+.bubble-field-global .ambient-bubble:nth-child(3) { --x: 13%; --size: 9px; --duration: 14s; --delay: -8s; }
+.bubble-field-global .ambient-bubble:nth-child(4) { --x: 19%; --size: 21px; --duration: 20s; --delay: -16s; }
+.bubble-field-global .ambient-bubble:nth-child(5) { --x: 25%; --size: 15px; --duration: 18s; --delay: -3s; }
+.bubble-field-global .ambient-bubble:nth-child(6) { --x: 31%; --size: 34px; --duration: 27s; --delay: -19s; }
+.bubble-field-global .ambient-bubble:nth-child(7) { --x: 37%; --size: 11px; --duration: 15s; --delay: -7s; }
+.bubble-field-global .ambient-bubble:nth-child(8) { --x: 43%; --size: 24px; --duration: 22s; --delay: -13s; }
+.bubble-field-global .ambient-bubble:nth-child(9) { --x: 49%; --size: 8px; --duration: 13s; --delay: -2s; }
+.bubble-field-global .ambient-bubble:nth-child(10) { --x: 55%; --size: 17px; --duration: 19s; --delay: -15s; }
+.bubble-field-global .ambient-bubble:nth-child(11) { --x: 61%; --size: 30px; --duration: 25s; --delay: -6s; }
+.bubble-field-global .ambient-bubble:nth-child(12) { --x: 67%; --size: 12px; --duration: 16s; --delay: -10s; }
+.bubble-field-global .ambient-bubble:nth-child(13) { --x: 73%; --size: 22px; --duration: 21s; --delay: -18s; }
+.bubble-field-global .ambient-bubble:nth-child(14) { --x: 79%; --size: 10px; --duration: 14s; --delay: -5s; }
+.bubble-field-global .ambient-bubble:nth-child(15) { --x: 85%; --size: 19px; --duration: 20s; --delay: -1s; }
+.bubble-field-global .ambient-bubble:nth-child(16) { --x: 91%; --size: 7px; --duration: 12s; --delay: -9s; }
+.bubble-field-global .ambient-bubble:nth-child(17) { --x: 97%; --size: 27px; --duration: 24s; --delay: -20s; }
+.bubble-field-global .ambient-bubble:nth-child(18) { --x: 5%; --size: 14px; --duration: 17s; --delay: -12s; }
+.bubble-field-global .ambient-bubble:nth-child(19) { --x: 16%; --size: 32px; --duration: 26s; --delay: -17s; }
+.bubble-field-global .ambient-bubble:nth-child(20) { --x: 29%; --size: 16px; --duration: 18s; --delay: -8s; }
+.bubble-field-global .ambient-bubble:nth-child(21) { --x: 40%; --size: 25px; --duration: 22s; --delay: -14s; }
+.bubble-field-global .ambient-bubble:nth-child(22) { --x: 52%; --size: 6px; --duration: 12s; --delay: -6s; }
+.bubble-field-global .ambient-bubble:nth-child(23) { --x: 64%; --size: 20px; --duration: 21s; --delay: -9s; }
+.bubble-field-global .ambient-bubble:nth-child(24) { --x: 76%; --size: 11px; --duration: 15s; --delay: -3s; }
+.bubble-field-global .ambient-bubble:nth-child(25) { --x: 88%; --size: 26px; --duration: 24s; --delay: -15s; }
+.bubble-field-global .ambient-bubble:nth-child(26) { --x: 95%; --size: 8px; --duration: 13s; --delay: -7s; }
+.bubble-field-global .ambient-bubble:nth-child(27) { --x: 22%; --size: 18px; --duration: 19s; --delay: -13s; }
+.bubble-field-global .ambient-bubble:nth-child(28) { --x: 70%; --size: 15px; --duration: 16s; --delay: -5s; }
+.bubble-field-global .ambient-bubble .ambient-bubble { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble-field-global .ambient-bubble { animation: none; opacity: .18; }
+}
