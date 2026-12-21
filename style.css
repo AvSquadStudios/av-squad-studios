@@ -2899,3 +2899,86 @@ body > * { position: relative; z-index: 1; }
   .hero-glow-one { opacity: .65; }
   .hero-glow-two { opacity: .6; }
 }
+
+
+/* =========================================
+   AV SQUAD — CRISP FLOATING BUBBLE BACKGROUND
+   Decorative, lightweight and motion-safe.
+========================================= */
+.hero-glow { display: none; }
+
+.hero-background {
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.hero-grid {
+  z-index: 0;
+  opacity: .10;
+}
+
+.bubble-field {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-bubble {
+  --size: 18px;
+  --x: 50%;
+  --duration: 18s;
+  --delay: -4s;
+  position: absolute;
+  left: var(--x);
+  bottom: -90px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  border: 1px solid rgba(112, 190, 255, .42);
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,.48) 0 2%, transparent 19%),
+    radial-gradient(circle at 68% 76%, rgba(22,140,255,.12), rgba(4,13,28,.04) 62%, rgba(255,255,255,.08));
+  box-shadow:
+    inset 1px 1px 5px rgba(190,225,255,.13),
+    0 0 12px rgba(22,140,255,.10);
+  opacity: 0;
+  animation: bubble-rise var(--duration) linear var(--delay) infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-bubble:nth-child(1) { --x: 4%; --size: 13px; --duration: 17s; --delay: -11s; }
+.ambient-bubble:nth-child(2) { --x: 10%; --size: 28px; --duration: 23s; --delay: -4s; border-color: rgba(255,166,91,.34); }
+.ambient-bubble:nth-child(3) { --x: 17%; --size: 9px; --duration: 14s; --delay: -8s; }
+.ambient-bubble:nth-child(4) { --x: 23%; --size: 21px; --duration: 20s; --delay: -16s; }
+.ambient-bubble:nth-child(5) { --x: 31%; --size: 15px; --duration: 18s; --delay: -3s; }
+.ambient-bubble:nth-child(6) { --x: 38%; --size: 34px; --duration: 27s; --delay: -19s; border-color: rgba(255,166,91,.28); }
+.ambient-bubble:nth-child(7) { --x: 45%; --size: 11px; --duration: 15s; --delay: -7s; }
+.ambient-bubble:nth-child(8) { --x: 52%; --size: 24px; --duration: 22s; --delay: -13s; }
+.ambient-bubble:nth-child(9) { --x: 59%; --size: 8px; --duration: 13s; --delay: -2s; }
+.ambient-bubble:nth-child(10) { --x: 65%; --size: 17px; --duration: 19s; --delay: -15s; }
+.ambient-bubble:nth-child(11) { --x: 72%; --size: 30px; --duration: 25s; --delay: -6s; border-color: rgba(255,166,91,.3); }
+.ambient-bubble:nth-child(12) { --x: 79%; --size: 12px; --duration: 16s; --delay: -10s; }
+.ambient-bubble:nth-child(13) { --x: 86%; --size: 22px; --duration: 21s; --delay: -18s; }
+.ambient-bubble:nth-child(14) { --x: 93%; --size: 10px; --duration: 14s; --delay: -5s; }
+.ambient-bubble:nth-child(15) { --x: 7%; --size: 19px; --duration: 20s; --delay: -1s; }
+.ambient-bubble:nth-child(16) { --x: 28%; --size: 7px; --duration: 12s; --delay: -9s; }
+.ambient-bubble:nth-child(17) { --x: 48%; --size: 27px; --duration: 24s; --delay: -20s; }
+.ambient-bubble:nth-child(18) { --x: 68%; --size: 14px; --duration: 17s; --delay: -12s; }
+.ambient-bubble:nth-child(19) { --x: 89%; --size: 32px; --duration: 26s; --delay: -17s; }
+.ambient-bubble:nth-child(20) { --x: 97%; --size: 16px; --duration: 18s; --delay: -8s; }
+.ambient-bubble:nth-child(21) { --x: 14%; --size: 25px; --duration: 22s; --delay: -14s; border-color: rgba(255,166,91,.26); }
+.ambient-bubble:nth-child(22) { --x: 82%; --size: 6px; --duration: 12s; --delay: -6s; }
+
+@keyframes bubble-rise {
+  0%   { transform: translate3d(0, 0, 0) scale(.72); opacity: 0; }
+  10%  { opacity: .55; }
+  48%  { transform: translate3d(24px, -52vh, 0) scale(1); opacity: .42; }
+  82%  { opacity: .32; }
+  100% { transform: translate3d(-18px, -112vh, 0) scale(1.12); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-bubble { animation: none; opacity: .22; }
+}
